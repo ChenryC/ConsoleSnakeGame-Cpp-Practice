@@ -1,3 +1,4 @@
+#pragma once
 #include "../../../common/position.h"
 #include "../../../common/direction.h"
 #include <deque>
