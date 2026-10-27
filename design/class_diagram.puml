@@ -1,15 +1,9 @@
 @startuml class-diagram
 
-class Snakes{
-    -body : vector
-    -id_list : vector
-    -id_index_map : map
-    +moveHead()
-    +moveTail()
-}
-
 class SnakeManager{
-    -snakes : Snakes
+    -bodies : std::vector<body_type>
+    -id_list : std::vector<int>
+    -id_index_map : std::map<int, size_t>
     +moveHead() : void
     +moveTail() : void
     +getHead() : Position
@@ -33,19 +27,24 @@ class ChunkManager{
 }
 
 class GameControl{
-    -snake_manager
-    -chunk_manager
-    +move()
+    -snake_manager : SnakeManager&
+    -chunk_manager : ChunkManager&
+    -specific_chunk_load_list
+    +setSpecificChunkLoad()
+    +flushSpecificChunkLoad()
+    +move() /'将头尾移动和检测合成成方便调用的一步'/
+    +flushChunkChanges()
 }
+note bottom of GameControl : 蛇死亡时调用事件回调
 
 class World{
-    -step_count : int
+    -step_count : size_t
     -snakes : SnakeManager
     -chunks : ChunkManager
     -control : GameControl
     +step()
-
 }
+note bottom of World : 方法待补充
 
 class Room
 
