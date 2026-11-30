@@ -2,7 +2,7 @@
 
 > A Slither.io-inspired multiplayer console snake game.
 
-![Status](https://img.shields.io/badge/status-active_development-yellow)
+![Status](https://img.shields.io/badge/status-inactive-red)
 ![Language](https://img.shields.io/badge/language-C++-blue)
 
 ## Current Status

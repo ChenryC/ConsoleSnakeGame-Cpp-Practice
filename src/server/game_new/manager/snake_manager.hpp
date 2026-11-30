@@ -22,9 +22,9 @@ class SnakeManager{
 
         std::vector<std::optional<Position>> moveHeads();
         std::vector<std::optional<Position>> moveTails(std::vector<bool> hasEat);
-        body_type& getBody(int id);
-        Position getHead(int id);
-        Position getTail(int id);
+        const body_type& getBody(int id) const;
+        Position getHead(int id) const;
+        Position getTail(int id) const;
         void removeDeadSnakes();
 
         std::vector<int>& getIdList();
@@ -40,3 +40,5 @@ class SnakeManager{
         bool resetSnake(int id, body_type body, Direction dir);
         //working note: remember to set the snake alive when reset
 };
+
+#include "snake_manager.ipp"
